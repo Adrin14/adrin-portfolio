@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PAPILLECT — Adrin D Almeda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css?v=20261202g" />
+  </head>
+  <body class="projects-page detail-page">
+    <main class="page-content">
+      <!-- Project Hero -->
+      <section class="detail-hero section-shell" id="project-hero">
+        <header class="top-bar">
+          <a href="../../index.html" class="brand-role">
+            <span class="accent-text">CYBERSECURITY &amp; AI</span>
+            <span>IT PROFESSIONAL</span>
+          </a>
+
+          <nav class="top-nav" aria-label="Primary">
+            <a href="../../index.html" class="nav-link">HOME</a>
+            <a href="../../projects.html" class="nav-link is-active">PROJECTS</a>
+            <a href="../../index.html#about" class="nav-link">ABOUT</a>
+            <a href="../../index.html#skills" class="nav-link">SKILLS</a>
+            <a href="../../index.html#contact" class="nav-link">CONTACT</a>
+          </nav>
+
+          <a href="../../index.html#contact" class="availability-pill">
+            <span>OPEN TO OPPORTUNITIES</span>
+            <svg class="sparkle-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+            </svg>
+          </a>
+        </header>
+
+        <div class="detail-hero-inner">
+          <a href="../../projects.html" class="detail-back-link">
+            <span aria-hidden="true">←</span>
+            <span>BACK TO PROJECTS</span>
+          </a>
+
+          <div class="detail-hero-grid">
+            <div class="detail-hero-copy">
+              <div class="archive-meta-row">
+                <span class="project-index">01</span>
+                <span class="archive-year">2026</span>
+                <span class="archive-published-pill">PUBLISHED PROJECT</span>
+                <span class="archive-type">AI &amp; DEEP LEARNING</span>
+              </div>
+
+              <h1 class="detail-title">PAPILLECT</h1>
+              <p class="detail-subtitle">
+                AI &amp; Deep Learning-Driven Butterfly Detection and Classification
+              </p>
+              <p class="detail-lead">
+                An academic full-stack computer vision and deep learning web application that
+                detects butterflies in uploaded images, classifies species with confidence scoring,
+                and presents structured biological and conservation reference data.
+              </p>
+
+              <ul class="featured-tags">
+                <li>Python</li>
+                <li>PyTorch (ResNet18)</li>
+                <li>YOLOv8n</li>
+                <li>TensorFlow / Keras</li>
+                <li>Flask</li>
+                <li>SQLite</li>
+                <li>OpenCV</li>
+                <li>HTML / CSS / JS</li>
+              </ul>
+            </div>
+
+            <div class="detail-hero-visual">
+              <img
+                src="../../assets/featured-papillect.jpg"
+                alt="PAPILLECT AI butterfly detection and classification artwork"
+              />
+            </div>
+          </div>
+
+          <div class="detail-metrics-strip">
+            <div class="detail-metric">
+              <strong>80</strong>
+              <span>FINAL SPECIES CLASSES</span>
+            </div>
+            <div class="detail-metric">
+              <strong>7,288</strong>
+              <span>CURATED TRAINING IMAGES</span>
+            </div>
+            <div class="detail-metric">
+              <strong>25</strong>
+              <span>BIOLOGICAL ATTRIBUTES</span>
+            </div>
+            <div class="detail-metric">
+              <strong>YOLOv8n + ResNet18</strong>
+              <span>TWO-STAGE PIPELINE</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Overview, Problem & Solution -->
+      <section class="detail-section section-shell">
+        <div class="section-header">
+          <h2>PROJECT OVERVIEW</h2>
+          <span class="view-all">PROBLEM &amp; SOLUTION</span>
+        </div>
+
+        <div class="credentials-grid">
+          <div class="panel">
+            <span class="highlight-index">01</span>
+            <h2>OVERVIEW</h2>
+            <p class="highlight-copy">
+              PAPILLECT combines object detection, convolutional neural network classification, and a
+              Flask + SQLite web application so users can upload natural field photos or search
+              species directly to inspect biological profiles and reference imagery.
+            </p>
+          </div>
+
+          <div class="panel">
+            <span class="highlight-index">02</span>
+            <h2>PROBLEM STATEMENT</h2>
+            <p class="highlight-copy">
+              Many butterfly species share subtle wing patterns, appear in cluttered foliage, or
+              occur multiple times in a single photograph, making manual identification slow without
+              simultaneous localization and structured ecological reference.
+            </p>
+          </div>
+
+          <div class="panel">
+            <span class="highlight-index">03</span>
+            <h2>PROPOSED SOLUTION</h2>
+            <p class="highlight-copy">
+              Separate localization from species recognition: a trained YOLOv8n detector isolates
+              each butterfly bounding box first, then crops each detection for fine-grained ResNet18
+              classification paired with a 25-column species knowledge base.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- How the System Works & Architecture -->
+      <section class="detail-section section-shell">
+        <div class="section-header">
+          <h2>SYSTEM WORKFLOW &amp; AI ARCHITECTURE</h2>
+          <span class="view-all">TWO-STAGE COMPUTER VISION PIPELINE</span>
+        </div>
+
+        <div class="detail-workflow-grid">
+          <article class="detail-step-card">
+            <span class="exp-label">STEP 01 — DETECTION</span>
+            <h3>YOLOv8n Localization</h3>
+            <p>
+              Uploaded images hit the Flask <code>/analyze</code> route, where a single-class
+              <code>yolov8n.pt</code> detector trained at <code>640&times;640</code> (50-epoch
+              schedule, run stopped at epoch 40) locates up to 8 butterfly bounding boxes per image.
+            </p>
+          </article>
+
+          <article class="detail-step-card">
+            <span class="exp-label">STEP 02 — CLASSIFICATION</span>
+            <h3>PyTorch ResNet18</h3>
+            <p>
+              Each cropped region is resized to <code>224&times;224</code> and classified by a
+              transfer-learned ResNet18 (<code>butterfly_final.pth</code>, trained 25 epochs with
+              Adam <code>lr=0.0003</code>, horizontal flips, and rotation augmentation) outputting
+              Top-3 Softmax probabilities.
+            </p>
+          </article>
+
+          <article class="detail-step-card">
+            <span class="exp-label">STEP 03 — CONFIDENCE TIERS</span>
+            <h3>Annotated Output &amp; Tiers</h3>
+            <p>
+              Detections below 20% confidence are filtered out. Valid predictions are labeled on
+              <code>detected.jpg</code> and grouped into <code>CONFIRMED</code> (&ge;70%),
+              <code>SIMILAR</code> (30&ndash;69%), or <code>LOW</code> (20&ndash;29%) confidence
+              tiers.
+            </p>
+          </article>
+
+          <article class="detail-step-card">
+            <span class="exp-label">STEP 04 — SPECIES &amp; DB</span>
+            <h3>Encyclopedia &amp; History</h3>
+            <p>
+              Identified species are matched against <code>butterfly_details.csv</code> alongside a
+              12-image gallery slider, while authenticated users have their lookups saved in
+              <code>database.db</code> (SQLite).
+            </p>
+          </article>
+        </div>
+
+        <div class="detail-two-col detail-arch-notes">
+          <div class="detail-info-card">
+            <span class="exp-label">EXPERIMENTATION &amp; EXPLAINABILITY</span>
+            <h3>Keras CNN &amp; Grad-CAM</h3>
+            <p>
+              Alongside the production PyTorch ResNet18 classifier, the repository includes a custom
+              4-block TensorFlow/Keras CNN (<code>32 &rarr; 64 &rarr; 128 &rarr; 256</code> Conv2D
+              with BatchNormalization and Dropout 0.5 in <code>train_model.py</code>) and a
+              <code>gradcam.py</code> script generating <code>COLORMAP_JET</code> activation overlays
+              from convolutional feature maps.
+            </p>
+          </div>
+
+          <div class="detail-info-card">
+            <span class="exp-label">DATASET &amp; METADATA</span>
+            <h3>Curated 80-Species Corpus</h3>
+            <p>
+              Starting from a 100-class butterfly &amp; moth dataset (12,594 train / 500 validation
+              / 500 test images), the final classifier was trained on <code>dataset_final</code>
+              covering 80 species across 7,288 images, paired with <code>butterfly_details.csv</code>
+              documenting 25 attributes including scientific name, family, wingspan, habitat,
+              distribution, larval host plants, diet, behavior, morphology, and conservation status.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features & Technologies -->
+      <section class="detail-section section-shell">
+        <div class="section-header">
+          <h2>APPLICATION FEATURES &amp; STACK</h2>
+          <span class="view-all">FLASK + SQLITE + DEEP LEARNING</span>
+        </div>
+
+        <div class="detail-two-col">
+          <div class="detail-info-card">
+            <span class="exp-label">IMPLEMENTED FEATURES</span>
+            <ul class="detail-feature-list">
+              <li>Multi-butterfly upload analysis with cropped per-instance inspection</li>
+              <li>Top-3 candidate species predictions with confidence status badges</li>
+              <li>Live <code>/suggest</code> autocomplete species search backed by the 80-class CSV</li>
+              <li>25-field species detail view with rotating dataset reference gallery</li>
+              <li>User registration, login, and personal search history via SQLite</li>
+            </ul>
+          </div>
+
+          <div class="detail-info-card">
+            <span class="exp-label">TECHNOLOGIES USED</span>
+            <ul class="featured-tags detail-tags-spaced">
+              <li>Python</li>
+              <li>PyTorch (ResNet18)</li>
+              <li>Ultralytics YOLOv8n</li>
+              <li>TensorFlow / Keras</li>
+              <li>OpenCV</li>
+              <li>Pandas</li>
+              <li>NumPy</li>
+              <li>Flask</li>
+              <li>SQLite</li>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Project Screenshots & Evaluation Visuals -->
+      <section class="detail-section section-shell">
+        <div class="section-header">
+          <h2>OUTPUTS &amp; MODEL ARTIFACTS</h2>
+          <span class="view-all">ACTUAL PROJECT VISUALS</span>
+        </div>
+
+        <div class="detail-gallery-grid">
+          <figure class="detail-gallery-card">
+            <div class="detail-gallery-media">
+              <img
+                src="../../assets/papillect/detected.jpg"
+                alt="PAPILLECT detection output identifying Blue Morpho at 99.86 percent confidence"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <strong>Detection &amp; Classification Output</strong>
+              <span>
+                Annotated bounding-box output from <code>predict.py</code> showing
+                <code>BLUE MORPHO (99.86%)</code>.
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="detail-gallery-card">
+            <div class="detail-gallery-media">
+              <img
+                src="../../assets/papillect/gradcam.jpg"
+                alt="Grad-CAM convolutional attention heatmap overlaid on butterfly wing image"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <strong>Grad-CAM Explainability Overlay</strong>
+              <span>
+                Visual attention map generated by <code>gradcam.py</code> highlighting discriminative
+                wing features.
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="detail-gallery-card">
+            <div class="detail-gallery-media">
+              <img
+                src="../../assets/papillect/training_graph.png"
+                alt="Training and validation accuracy and loss curves over 15 epochs"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <strong>Classifier Training &amp; Validation Curves</strong>
+              <span>
+                Logged accuracy and loss progression across 15 epochs
+                (<code>training_graph.png</code>).
+              </span>
+            </figcaption>
+          </figure>
+
+          <figure class="detail-gallery-card">
+            <div class="detail-gallery-media">
+              <img
+                src="../../assets/papillect/confusion_matrix.png"
+                alt="Multi-class confusion matrix across butterfly species"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <strong>Species Confusion Matrix</strong>
+              <span>
+                Per-class validation matrix across species classes
+                (<code>confusion_matrix.png</code>).
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="detail-note">
+          YOLOv8n single-class <code>butterfly</code> detector validation metrics recorded in
+          <code>runs/detect/train6/results.csv</code> (epoch 40): Precision <code>0.99989</code>,
+          Recall <code>1.0</code>, <code>mAP@50 = 0.995</code>, <code>mAP@50-95 = 0.995</code>.
+        </p>
+      </section>
+
+      <!-- Publication -->
+      <section class="detail-section section-shell">
+        <div class="section-header">
+          <h2>PUBLISHED RESEARCH</h2>
+          <span class="view-all">MAY 2026</span>
+        </div>
+
+        <div class="detail-pub-card">
+          <div>
+            <span class="exp-label">PEER-REVIEWED PUBLICATION</span>
+            <h3>PAPILLECT: AI and Deep Learning-Driven Butterfly Detection and Classification</h3>
+            <p class="detail-pub-journal">
+              International Journal of Versatile Research and Analysis (IJVRA) &bull; Volume 4,
+              Issue 5 &bull; May 2026
+            </p>
+          </div>
+          <span class="detail-pub-author">Author: Adrin D Almeda</span>
+        </div>
+
+        <div class="detail-bottom-nav">
+          <a href="../../projects.html" class="inquiry-submit">
+            <span aria-hidden="true">←</span>
+            <span>BACK TO PROJECTS</span>
+          </a>
+          <a href="../smart-farming/" class="view-all">
+            <span>NEXT PROJECT: SMART FARMING AI</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="contact section-shell" id="contact">
+        <div class="contact-grid">
+          <div class="contact-lead">
+            <div class="contact-heading-row">
+              <h2>LET'S CONNECT</h2>
+              <svg class="sparkle-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+              </svg>
+            </div>
+            <p class="archive-footer-name">Adrin D Almeda</p>
+            <p class="archive-footer-profile">
+              MCA &mdash; Cybersecurity &amp; Artificial Intelligence
+            </p>
+            <p class="contact-copy">
+              Open to opportunities, collaborations, internships, and interesting technology
+              projects.
+            </p>
+            <a href="../../index.html#contact" class="freelance-cta">
+              <span class="cta-circle">→</span>
+              <span>OPEN TO OPPORTUNITIES</span>
+            </a>
+          </div>
+
+          <ul class="contact-list">
+            <li>
+              <a href="mailto:adrindalmeda14@gmail.com">
+                <span class="contact-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="M3 7l9 6 9-6" />
+                  </svg>
+                </span>
+                <span>adrindalmeda14@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:+919900206340">
+                <span class="contact-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6.5 4h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4Z" />
+                  </svg>
+                </span>
+                <span>+91 9900206340</span>
+              </a>
+            </li>
+            <li>
+              <div class="contact-static">
+                <span class="contact-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="3" />
+                    <path d="M8 10v7M8 7.5v.01M12 17v-4.2a2.3 2.3 0 0 1 4.6 0V17M12 10v7" />
+                  </svg>
+                </span>
+                <span>@adrindalmeda</span>
+              </div>
+            </li>
+            <li>
+              <div class="contact-static">
+                <span class="contact-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                </span>
+                <span>Based in India</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

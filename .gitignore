@@ -3,10 +3,10 @@
 .env.*
 !.env.example
 
-# Heavy non-portfolio project folders kept locally only
-PAPILLECT/
-PAPILLECT copy/
-Smart_Farming_AI/
+# Heavy non-portfolio project folders kept locally only (root-anchored so projects/papillect/ and assets/papillect/ are tracked)
+/PAPILLECT/
+/PAPILLECT copy/
+/Smart_Farming_AI/
 
 # Dependencies, caches, build & platform artifacts
 node_modules/

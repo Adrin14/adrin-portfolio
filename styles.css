@@ -56,6 +56,17 @@ a {
   width: 100%;
 }
 
+body:not(.projects-page) .page-content::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 84% 78% at 50% 42%, rgba(0, 0, 0, 0) 44%, rgba(0, 0, 0, 0.54) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0) 72%, rgba(0, 0, 0, 0.42) 100%);
+}
+
 .section-shell {
   width: 100%;
   margin: 0 auto;
@@ -3314,4 +3325,153 @@ body.projects-page {
   box-shadow: 0 0 0 1000px rgba(14, 7, 10, 0.01) inset;
   transition: background-color 999999s ease-in-out 0s, color 999999s ease-in-out 0s;
 }
+
+/* ---------- Mobile Responsive Polish (<=680px & <=380px) ---------- */
+@media (max-width: 680px) {
+  .section-shell {
+    padding: 48px 18px;
+  }
+
+  .hero {
+    padding-top: 20px;
+    padding-bottom: 44px;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.56) 0%,
+      rgba(0, 0, 0, 0.24) 36%,
+      rgba(0, 0, 0, 0.72) 100%
+    );
+  }
+
+  .top-bar {
+    gap: 12px 16px;
+  }
+
+  .top-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px 10px;
+  }
+
+  .nav-link {
+    font-size: 0.66rem;
+    letter-spacing: 0.09em;
+    padding: 6px 0;
+  }
+
+  .availability-pill {
+    font-size: 0.65rem;
+    letter-spacing: 0.11em;
+  }
+
+  .section-header {
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px 14px;
+    margin-bottom: 22px;
+  }
+
+  .view-all,
+  .view-all-accent {
+    white-space: nowrap;
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
+  .projects,
+  .contact {
+    min-height: auto;
+    padding-top: 52px;
+    padding-bottom: 56px;
+  }
+
+  .project-card,
+  .panel,
+  .tech-card,
+  .exp-card {
+    background: linear-gradient(155deg, rgba(14, 8, 12, 0.78), rgba(8, 5, 8, 0.68));
+    backdrop-filter: blur(8px);
+  }
+
+  .credentials-grid {
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .exp-meta-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .personal-contact-meta strong {
+    overflow-wrap: anywhere;
+  }
+
+  .connect-field input,
+  .connect-field textarea {
+    font-size: 1rem;
+    padding: 6px 0;
+  }
+
+  .connect-submit {
+    width: 100%;
+    justify-content: center;
+    min-height: 46px;
+  }
+
+  .filter-tab {
+    padding: 10px 14px;
+    font-size: 0.66rem;
+  }
+
+  .detail-hero {
+    padding-top: 20px;
+    padding-bottom: 36px;
+    gap: 24px;
+  }
+
+  .detail-section {
+    padding-top: 34px;
+    padding-bottom: 34px;
+  }
+
+  .detail-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .detail-bottom-nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .detail-hero-actions .inquiry-submit,
+  .detail-hero-actions .detail-secondary-btn,
+  .detail-bottom-nav .inquiry-submit {
+    width: 100%;
+    justify-content: center;
+    min-height: 46px;
+  }
+
+  .detail-pub-card {
+    padding: 20px;
+  }
+
+  .detail-pub-author {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav-link {
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+  }
+
+  .hero-name {
+    font-size: 3rem;
+  }
+}
+
 

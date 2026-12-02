@@ -1,11 +1,18 @@
 (() => {
-  const TOTAL_FRAMES = 238;
-  const FRAME_DIR = "frames";
-  const DAMPING = 11;
+  const TOTAL_FRAMES = 120;
+  const FRAME_DIR = "frames-hd";
+  const DAMPING = 10;
   const SETTLE_EPSILON = 1e-5;
+  const OVERSCAN = 1.035;
 
   const canvas = document.getElementById("sequence-canvas");
+  if (!canvas) return;
   const ctx = canvas.getContext("2d", { alpha: false });
+  if (!ctx) return;
+
+  const reduceMotion =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const frames = new Array(TOTAL_FRAMES).fill(null);
 
@@ -19,23 +26,47 @@
 
   function frameUrl(index) {
     const num = String(index + 1).padStart(3, "0");
-    return `${FRAME_DIR}/ezgif-frame-${num}.jpg`;
+    return `${FRAME_DIR}/frame-${num}.webp`;
   }
 
   function clamp01(value) {
     return value < 0 ? 0 : value > 1 ? 1 : value;
   }
 
+  function clamp(value, min, max) {
+    return value < min ? min : value > max ? max : value;
+  }
+
   function getScrollProgress() {
+    if (reduceMotion) return 0;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     if (maxScroll <= 0) return 0;
     return clamp01(window.scrollY / maxScroll);
   }
 
+  function getFocalPoint(aspect) {
+    if (aspect >= 1.2) {
+      return { x: 0.5, y: 0.46 };
+    }
+    if (aspect >= 0.72) {
+      return { x: 0.47, y: 0.4 };
+    }
+    return { x: 0.45, y: 0.36 };
+  }
+
   function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    viewWidth = window.innerWidth;
-    viewHeight = window.innerHeight;
+    const nextW = window.innerWidth;
+    const nextH = window.innerHeight;
+
+    // Ignore minor height-only resizes caused by mobile browser chrome toggling
+    if (viewWidth && nextW === viewWidth && Math.abs(nextH - viewHeight) < 110) {
+      return;
+    }
+
+    const dprCap = nextW <= 680 ? 1.5 : 2;
+    const dpr = Math.min(window.devicePixelRatio || 1, dprCap);
+    viewWidth = nextW;
+    viewHeight = nextH;
 
     canvas.width = Math.max(1, Math.round(viewWidth * dpr));
     canvas.height = Math.max(1, Math.round(viewHeight * dpr));
@@ -54,11 +85,21 @@
     const imgH = source.height || source.naturalHeight;
     if (!imgW || !imgH || !viewWidth || !viewHeight) return;
 
-    const scale = Math.max(viewWidth / imgW, viewHeight / imgH);
+    const aspect = viewWidth / viewHeight;
+    const focal = getFocalPoint(aspect);
+
+    const scale = Math.max(viewWidth / imgW, viewHeight / imgH) * OVERSCAN;
     const drawW = imgW * scale;
     const drawH = imgH * scale;
-    const drawX = (viewWidth - drawW) * 0.5;
-    const drawY = (viewHeight - drawH) * 0.5;
+    const extraX = Math.max(0, drawW - viewWidth);
+    const extraY = Math.max(0, drawH - viewHeight);
+
+    const drift = reduceMotion
+      ? 0
+      : (currentProgress - 0.5) * Math.min(viewHeight * 0.03, 22);
+
+    const drawX = -extraX * focal.x;
+    const drawY = clamp(-extraY * focal.y - drift, -extraY, 0);
 
     ctx.globalAlpha = alpha;
     ctx.drawImage(source, drawX, drawY, drawW, drawH);
@@ -100,7 +141,7 @@
     lastTimestamp = timestamp;
 
     const diff = targetProgress - currentProgress;
-    if (Math.abs(diff) <= SETTLE_EPSILON) {
+    if (Math.abs(diff) <= SETTLE_EPSILON || reduceMotion) {
       currentProgress = targetProgress;
     } else {
       const factor = 1 - Math.exp(-DAMPING * dt);
@@ -112,7 +153,7 @@
       renderAtProgress(currentProgress);
     }
 
-    if (Math.abs(targetProgress - currentProgress) > SETTLE_EPSILON) {
+    if (Math.abs(targetProgress - currentProgress) > SETTLE_EPSILON && !reduceMotion) {
       rafId = requestAnimationFrame(tick);
     } else {
       rafId = null;
@@ -189,15 +230,21 @@
 
     add(0);
     for (let step = 8; step < TOTAL_FRAMES; step += 8) add(step);
+    for (let step = 4; step < TOTAL_FRAMES; step += 4) add(step);
     for (let i = 0; i < TOTAL_FRAMES; i++) add(i);
     return order;
   }
 
   async function preloadAllFrames() {
+    if (reduceMotion) {
+      await loadFrame(0);
+      return;
+    }
+
     const order = buildLoadOrder();
     await loadFrame(order[0]);
 
-    const concurrency = 8;
+    const concurrency = window.innerWidth <= 680 ? 4 : 6;
     let cursor = 1;
 
     async function worker() {
@@ -214,7 +261,9 @@
     await Promise.all(workers);
   }
 
-  window.addEventListener("scroll", onScroll, { passive: true });
+  if (!reduceMotion) {
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
   window.addEventListener("resize", resizeCanvas, { passive: true });
 
   if (document.fonts && document.fonts.ready) {
