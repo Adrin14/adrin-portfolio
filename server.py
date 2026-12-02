@@ -1,4 +1,4 @@
-"""Static portfolio server and secure contact form SMTP endpoint."""
+"""Static portfolio server and secure contact form Resend API endpoint."""
 
 from __future__ import annotations
 
@@ -15,10 +15,10 @@ from urllib.parse import unquote, urlsplit
 
 from api.contact import (
     MAX_BODY_BYTES,
-    build_contact_email,
+    build_resend_payload,
     classify_delivery_error,
-    deliver_email,
-    smtp_is_configured,
+    deliver_via_resend,
+    resend_is_configured,
     validate_contact_payload,
 )
 
@@ -132,7 +132,7 @@ class PortfolioHandler(SimpleHTTPRequestHandler):
             self.send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": err or "Validation failed."})
             return
 
-        configured, cfg, missing_or_invalid = smtp_is_configured()
+        configured, cfg, missing_or_invalid = resend_is_configured()
         if not configured:
             print(
                 f"[contact] config_error missing_or_invalid={','.join(missing_or_invalid)}",
@@ -141,15 +141,15 @@ class PortfolioHandler(SimpleHTTPRequestHandler):
             )
             self.send_json(
                 HTTPStatus.SERVICE_UNAVAILABLE,
-                {"ok": False, "error": "Email service is not configured.", "code": "config_missing"},
+                {"ok": False, "error": "Unable to deliver message.", "code": "config_error"},
             )
             return
 
-        msg = build_contact_email(data, cfg["user"], cfg["to_email"])
+        payload = build_resend_payload(data, cfg)
         try:
-            deliver_email(msg, cfg)
-        except Exception as exc:  # pragma: no cover - runtime SMTP failure
-            category, log_line = classify_delivery_error(exc, cfg)
+            deliver_via_resend(payload, cfg)
+        except Exception as exc:  # pragma: no cover - runtime delivery failure
+            category, log_line = classify_delivery_error(exc)
             print(log_line, file=sys.stderr, flush=True)
             self.send_json(HTTPStatus.BAD_GATEWAY, {"ok": False, "error": "Unable to deliver message.", "code": category})
             return

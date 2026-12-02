@@ -1,22 +1,34 @@
-"""Vercel Python Serverless Function for secure portfolio contact delivery."""
+"""Vercel Python Serverless Function for secure portfolio contact delivery via Resend."""
 
 from __future__ import annotations
 
-from email.headerregistry import Address
-from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler
 import json
 import os
 import re
-import smtplib
 import socket
 import ssl
 import sys
+import urllib.error
+import urllib.request
 
 
 MAX_BODY_BYTES = 32768
-SMTP_TIMEOUT_SECONDS = 8
+HTTPS_TIMEOUT_SECONDS = 10
+RESEND_API_URL = "https://api.resend.com/emails"
+DEFAULT_FROM_EMAIL = "Portfolio Contact <onboarding@resend.dev>"
+DEFAULT_TO_EMAIL = "adrindalmeda14@gmail.com"
 EMAIL_REGEX = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]{2,}$")
+
+
+class ResendDeliveryError(Exception):
+    """Represents a Resend delivery failure with a secret-safe category."""
+
+    def __init__(self, category: str, status_code: int | None = None, detail: str = "") -> None:
+        super().__init__(category)
+        self.category = category
+        self.status_code = status_code
+        self.detail = detail
 
 
 def _clean_env(name: str, default: str = "") -> str:
@@ -59,161 +71,129 @@ def validate_contact_payload(payload: object) -> tuple[dict[str, str] | None, st
     }, None
 
 
-def build_contact_email(data: dict[str, str], smtp_user: str, to_email: str) -> EmailMessage:
-    """Construct an RFC 5322 email with Reply-To set to the recruiter's address."""
-    msg = EmailMessage()
-    msg["From"] = Address(display_name=f"{data['name']} via Portfolio", addr_spec=smtp_user)
-    msg["To"] = Address(addr_spec=to_email)
-    msg["Reply-To"] = Address(display_name=data["name"], addr_spec=data["email"])
-    msg["Subject"] = data["subject"] or f"Portfolio Inquiry from {data['name']}"
+def resend_is_configured() -> tuple[bool, dict[str, str], list[str]]:
+    """Read and validate Resend API settings from environment variables."""
+    api_key = "".join(_clean_env("RESEND_API_KEY", "").split())
+    from_email = _clean_env("RESEND_FROM_EMAIL", DEFAULT_FROM_EMAIL) or DEFAULT_FROM_EMAIL
+    to_email = _clean_env("CONTACT_TO_EMAIL", DEFAULT_TO_EMAIL) or DEFAULT_TO_EMAIL
 
+    cfg = {
+        "api_key": api_key,
+        "from_email": from_email,
+        "to_email": to_email,
+    }
+
+    missing_or_invalid: list[str] = []
+    if not api_key or api_key.startswith("your-"):
+        missing_or_invalid.append("RESEND_API_KEY")
+    if "\r" in from_email or "\n" in from_email or not from_email:
+        missing_or_invalid.append("RESEND_FROM_EMAIL")
+    if "\r" in to_email or "\n" in to_email or not to_email or not EMAIL_REGEX.match(to_email):
+        missing_or_invalid.append("CONTACT_TO_EMAIL")
+
+    return len(missing_or_invalid) == 0, cfg, missing_or_invalid
+
+
+def build_resend_payload(data: dict[str, str], cfg: dict[str, str]) -> dict[str, object]:
+    """Construct the JSON payload for Resend POST /emails with Reply-To preserved."""
+    subject = data["subject"] or f"Portfolio Inquiry from {data['name']}"
     body = (
         f"Name: {data['name']}\n"
         f"Email: {data['email']}\n"
         f"Subject: {data['subject'] or '(No subject)'}\n\n"
         f"Message:\n{data['message']}\n"
     )
-    msg.set_content(body, charset="utf-8")
-    return msg
-
-
-def smtp_is_configured() -> tuple[bool, dict[str, str], list[str]]:
-    """Read and sanitize SMTP settings from environment variables without exposing secrets."""
-    host = _clean_env("SMTP_HOST", "smtp.gmail.com") or "smtp.gmail.com"
-    port = _clean_env("SMTP_PORT", "465") or "465"
-    security = (_clean_env("SMTP_SECURITY", "ssl") or "ssl").lower()
-    user = _clean_env("SMTP_USER", "")
-    password = "".join(_clean_env("SMTP_APP_PASSWORD", "").split())
-    to_email = _clean_env("CONTACT_TO_EMAIL", "adrindalmeda14@gmail.com") or "adrindalmeda14@gmail.com"
-
-    cfg = {
-        "host": host,
-        "port": port,
-        "security": security,
-        "user": user,
-        "password": password,
-        "to_email": to_email,
+    return {
+        "from": cfg["from_email"],
+        "to": [cfg["to_email"]],
+        "reply_to": data["email"],
+        "subject": subject,
+        "text": body,
     }
 
-    missing_or_invalid: list[str] = []
-    if not port.isdigit() or not (1 <= int(port) <= 65535):
-        missing_or_invalid.append("SMTP_PORT")
-    if security not in {"ssl", "starttls", "none"}:
-        missing_or_invalid.append("SMTP_SECURITY")
-    if not user or not EMAIL_REGEX.match(user):
-        missing_or_invalid.append("SMTP_USER")
-    if not to_email or not EMAIL_REGEX.match(to_email):
-        missing_or_invalid.append("CONTACT_TO_EMAIL")
 
-    if security == "none":
-        if host not in {"127.0.0.1", "localhost"}:
-            missing_or_invalid.append("SMTP_HOST")
-    else:
-        if not password or password.startswith("your-"):
-            missing_or_invalid.append("SMTP_APP_PASSWORD")
-
-    return len(missing_or_invalid) == 0, cfg, missing_or_invalid
+def _extract_safe_error_name(exc: urllib.error.HTTPError) -> str:
+    """Extract only Resend's short alphanumeric error identifier, never secrets or body text."""
+    try:
+        raw = exc.read(2048).decode("utf-8", errors="ignore")
+        parsed = json.loads(raw)
+        if isinstance(parsed, dict) and parsed.get("name"):
+            cleaned = re.sub(r"[^A-Za-z0-9_-]", "", str(parsed["name"]))[:48]
+            if cleaned:
+                return cleaned
+    except Exception:
+        pass
+    return "http_error"
 
 
-def _send_once(
-    msg: EmailMessage,
-    host: str,
-    port: int,
-    security: str,
-    user: str,
-    password: str,
-    to_email: str,
-) -> None:
-    """Open a single SMTP session, authenticate when required, and transmit the message."""
-    context = ssl.create_default_context()
-    if security == "ssl":
-        with smtplib.SMTP_SSL(host, port, timeout=SMTP_TIMEOUT_SECONDS, context=context) as server:
-            server.ehlo()
-            server.login(user, password)
-            server.send_message(msg, from_addr=user, to_addrs=[to_email])
-    elif security == "starttls":
-        with smtplib.SMTP(host, port, timeout=SMTP_TIMEOUT_SECONDS) as server:
-            server.ehlo()
-            server.starttls(context=context)
-            server.ehlo()
-            server.login(user, password)
-            server.send_message(msg, from_addr=user, to_addrs=[to_email])
-    elif security == "none" and host in {"127.0.0.1", "localhost"}:
-        with smtplib.SMTP(host, port, timeout=SMTP_TIMEOUT_SECONDS) as server:
-            server.send_message(msg, from_addr=user, to_addrs=[to_email])
-    else:
-        raise ValueError("Unsupported SMTP_SECURITY mode")
-
-
-def deliver_email(msg: EmailMessage, cfg: dict[str, str]) -> None:
-    """Deliver email with automatic Gmail 465 SSL -> 587 STARTTLS transport fallback."""
-    port = int(cfg["port"])
-    host = cfg["host"]
-    security = cfg["security"]
-    user = cfg["user"]
-    password = cfg["password"]
-    to_email = cfg["to_email"]
+def deliver_via_resend(payload: dict[str, object], cfg: dict[str, str]) -> str:
+    """Send the contact email over HTTPS to Resend and require a message ID back."""
+    headers = {
+        "Authorization": f"Bearer {cfg['api_key']}",
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "adrin-portfolio-contact/1.0",
+    }
+    req = urllib.request.Request(
+        RESEND_API_URL,
+        data=json.dumps(payload).encode("utf-8"),
+        headers=headers,
+        method="POST",
+    )
 
     try:
-        _send_once(msg, host, port, security, user, password, to_email)
-    except smtplib.SMTPResponseException:
-        raise
-    except (
-        TimeoutError,
-        socket.timeout,
-        ssl.SSLError,
-        smtplib.SMTPConnectError,
-        smtplib.SMTPServerDisconnected,
-        OSError,
-    ) as exc:
-        if host == "smtp.gmail.com" and security == "ssl" and port == 465:
-            print(
-                f"[contact] retry=starttls_587 reason={type(exc).__name__} primary=smtp.gmail.com:465",
-                file=sys.stderr,
-                flush=True,
-            )
-            _send_once(msg, host, 587, "starttls", user, password, to_email)
-        else:
-            raise
+        with urllib.request.urlopen(
+            req,
+            timeout=HTTPS_TIMEOUT_SECONDS,
+            context=ssl.create_default_context(),
+        ) as resp:
+            status = getattr(resp, "status", None) or resp.getcode()
+            raw_body = resp.read(4096).decode("utf-8", errors="ignore")
+    except urllib.error.HTTPError as exc:
+        safe_name = _extract_safe_error_name(exc)
+        if exc.code in (401, 403):
+            raise ResendDeliveryError("resend_auth_failed", exc.code, safe_name) from exc
+        if exc.code == 429:
+            raise ResendDeliveryError("resend_rate_limited", exc.code, safe_name) from exc
+        if 400 <= exc.code < 500:
+            raise ResendDeliveryError("resend_bad_request", exc.code, safe_name) from exc
+        raise ResendDeliveryError("resend_server_error", exc.code, safe_name) from exc
+    except (TimeoutError, socket.timeout) as exc:
+        raise ResendDeliveryError("resend_timeout", None, "timeout") from exc
+    except urllib.error.URLError as exc:
+        if isinstance(exc.reason, (TimeoutError, socket.timeout)):
+            raise ResendDeliveryError("resend_timeout", None, "timeout") from exc
+        raise ResendDeliveryError("resend_connection_error", None, type(exc.reason).__name__) from exc
+    except (ssl.SSLError, OSError) as exc:
+        raise ResendDeliveryError("resend_connection_error", None, type(exc).__name__) from exc
+
+    try:
+        parsed = json.loads(raw_body)
+    except (ValueError, TypeError) as exc:
+        raise ResendDeliveryError("resend_server_error", status, "invalid_json") from exc
+
+    msg_id = parsed.get("id") if isinstance(parsed, dict) else None
+    if 200 <= int(status) < 300 and isinstance(msg_id, str) and msg_id.strip():
+        return msg_id.strip()
+
+    raise ResendDeliveryError("resend_server_error", int(status), "missing_id")
 
 
-def classify_delivery_error(exc: Exception, cfg: dict[str, str]) -> tuple[str, str]:
-    """Map an SMTP delivery exception to a safe diagnostic category and secret-free log line."""
+def classify_delivery_error(exc: Exception) -> tuple[str, str]:
+    """Return a secret-free diagnostic category and stderr log line."""
+    if isinstance(exc, ResendDeliveryError):
+        status_label = str(exc.status_code) if exc.status_code is not None else "none"
+        log_line = (
+            f"[contact] delivery_failed category={exc.category} "
+            f"http_status={status_label} detail={exc.detail}"
+        )
+        return exc.category, log_line
+
     exc_type = type(exc).__name__
-    host = cfg.get("host", "")
-    port = cfg.get("port", "")
-    security = cfg.get("security", "")
-
-    if isinstance(exc, smtplib.SMTPAuthenticationError):
-        category = "smtp_auth_failed"
-        detail = f"smtp_code={exc.smtp_code} pass_len={len(cfg.get('password', ''))}"
-    elif isinstance(exc, smtplib.SMTPResponseException):
-        category = "smtp_rejected"
-        detail = f"smtp_code={exc.smtp_code} exc_type={exc_type}"
-    elif isinstance(exc, ssl.SSLError):
-        category = "tls_error"
-        detail = f"exc_type={exc_type} reason={getattr(exc, 'reason', 'unknown')}"
-    elif isinstance(exc, (TimeoutError, socket.timeout)):
-        category = "smtp_timeout"
-        detail = f"exc_type={exc_type} timeout_s={SMTP_TIMEOUT_SECONDS}"
-    elif isinstance(exc, socket.gaierror):
-        category = "dns_error"
-        detail = f"exc_type={exc_type} errno={getattr(exc, 'errno', 'unknown')}"
-    elif isinstance(exc, (smtplib.SMTPConnectError, smtplib.SMTPServerDisconnected, OSError)):
-        category = "connection_error"
-        detail = f"exc_type={exc_type} errno={getattr(exc, 'errno', 'unknown')}"
-    elif isinstance(exc, ValueError):
-        category = "config_error"
-        detail = f"exc_type={exc_type}"
-    else:
-        category = "delivery_error"
-        detail = f"exc_type={exc_type}"
-
-    log_line = (
-        f"[contact] delivery_failed category={category} "
-        f"host={host} port={port} security={security} {detail}"
+    return (
+        "resend_server_error",
+        f"[contact] delivery_failed category=resend_server_error exc_type={exc_type}",
     )
-    return category, log_line
 
 
 class handler(BaseHTTPRequestHandler):
@@ -244,7 +224,10 @@ class handler(BaseHTTPRequestHandler):
             return
 
         if length <= 0 or length > MAX_BODY_BYTES:
-            self._send_json(413 if length > MAX_BODY_BYTES else 400, {"ok": False, "error": "Invalid request size."})
+            self._send_json(
+                413 if length > MAX_BODY_BYTES else 400,
+                {"ok": False, "error": "Invalid request size."},
+            )
             return
 
         try:
@@ -258,7 +241,7 @@ class handler(BaseHTTPRequestHandler):
             self._send_json(400, {"ok": False, "error": err or "Validation failed."})
             return
 
-        configured, cfg, missing_or_invalid = smtp_is_configured()
+        configured, cfg, missing_or_invalid = resend_is_configured()
         if not configured:
             print(
                 f"[contact] config_error missing_or_invalid={','.join(missing_or_invalid)}",
@@ -267,17 +250,20 @@ class handler(BaseHTTPRequestHandler):
             )
             self._send_json(
                 503,
-                {"ok": False, "error": "Email service is not configured.", "code": "config_missing"},
+                {"ok": False, "error": "Unable to deliver message.", "code": "config_error"},
             )
             return
 
-        msg = build_contact_email(data, cfg["user"], cfg["to_email"])
+        payload = build_resend_payload(data, cfg)
         try:
-            deliver_email(msg, cfg)
+            deliver_via_resend(payload, cfg)
         except Exception as exc:
-            category, log_line = classify_delivery_error(exc, cfg)
+            category, log_line = classify_delivery_error(exc)
             print(log_line, file=sys.stderr, flush=True)
-            self._send_json(502, {"ok": False, "error": "Unable to deliver message.", "code": category})
+            self._send_json(
+                502,
+                {"ok": False, "error": "Unable to deliver message.", "code": category},
+            )
             return
 
         self._send_json(200, {"ok": True})
