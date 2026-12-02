@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/projects", "destination": "/projects.html", "permanent": true },
+    { "source": "/projects/", "destination": "/projects.html", "permanent": true },
+    { "source": "/projects/papillect", "destination": "/projects/papillect/", "permanent": true },
+    { "source": "/projects/smart-farming", "destination": "/projects/smart-farming/", "permanent": true },
+    { "source": "/projects/personal-portfolio", "destination": "/projects/personal-portfolio/", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/frames/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    }
+  ]
+}

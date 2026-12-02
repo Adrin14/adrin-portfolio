@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adrin D Almeda — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20261202f" />
+  </head>
+  <body>
+    <canvas id="sequence-canvas" aria-hidden="true"></canvas>
+
+    <main class="page-content">
+      <!-- Section 1: Hero -->
+      <section class="hero section-shell" id="hero">
+        <header class="top-bar">
+          <a href="index.html" class="brand-role">
+            <span class="accent-text">CYBERSECURITY &amp; AI</span>
+            <span>IT PROFESSIONAL</span>
+          </a>
+
+          <nav class="top-nav" aria-label="Primary">
+            <a href="index.html" class="nav-link is-active">HOME</a>
+            <a href="projects.html" class="nav-link">PROJECTS</a>
+            <a href="#about" class="nav-link">ABOUT</a>
+            <a href="#skills" class="nav-link">SKILLS</a>
+            <a href="#contact" class="nav-link">CONTACT</a>
+          </nav>
+
+          <a href="#contact" class="availability-pill">
+            <span>OPEN TO OPPORTUNITIES</span>
+            <svg class="sparkle-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+            </svg>
+          </a>
+        </header>
+
+        <div class="hero-grid">
+          <div class="hero-intro">
+            <p class="hero-greeting">Hello, I'm</p>
+            <h1 class="hero-name">
+              ADRIN<br />D ALMEDA
+            </h1>
+            <p class="hero-subtitle">
+              CYBERSECURITY &amp; AI<br />ENTHUSIAST
+            </p>
+            <p class="hero-bio">
+              Computer Applications graduate currently pursuing an MCA in Cybersecurity and AI.
+              Passionate about cybersecurity, artificial intelligence, and building practical
+              technology solutions through hands-on projects.
+            </p>
+            <div class="hero-worldwide">
+              <svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+              </svg>
+              <span>BASED IN INDIA &bull; OPEN TO OPPORTUNITIES</span>
+            </div>
+          </div>
+
+          <div class="hero-spacer" aria-hidden="true"></div>
+
+          <aside class="hero-aside">
+            <div class="aside-statement">
+              <p class="aside-headline">
+                <span>BUILDING</span>
+                <span class="accent-text">WITH</span>
+                <span>TECHNOLOGY</span>
+              </p>
+              <p class="aside-support">
+                Cybersecurity &bull; Artificial Intelligence &bull; Practical Projects
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Section 2: Selected Projects -->
+      <section class="projects section-shell" id="projects">
+        <div class="section-header">
+          <h2>SELECTED PROJECTS</h2>
+          <a href="projects.html" class="view-all">
+            <span>VIEW ALL PROJECTS</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-preview preview-editorial">
+              <img
+                class="preview-bg-img"
+                src="assets/papillect-ai.jpg"
+                alt="Futuristic butterfly with computer vision detection bounding box and neural network lines"
+                loading="lazy"
+              />
+              <div class="preview-topbar">
+                <span>AI &bull; DEEP LEARNING &bull; COMPUTER VISION</span>
+              </div>
+              <div class="preview-body">
+                <div class="preview-copy">
+                  <strong>PAPILLECT</strong>
+                  <em>BUTTERFLY AI</em>
+                  <small>AI-powered butterfly detection and classification system</small>
+                </div>
+              </div>
+            </div>
+            <div class="project-meta">
+              <span class="project-index">01</span>
+              <div class="project-title-group">
+                <h3>PAPILLECT</h3>
+                <p>AI &amp; DEEP LEARNING PROJECT</p>
+              </div>
+              <span class="project-arrow">→</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview preview-editorial">
+              <img
+                class="preview-bg-img"
+                src="assets/smart-farming-ai.jpg"
+                alt="Futuristic crop plant sprout surrounded by neural telemetry rings and data nodes"
+                loading="lazy"
+              />
+              <div class="preview-topbar">
+                <span>AI &bull; MACHINE LEARNING &bull; AGRICULTURE</span>
+              </div>
+              <div class="preview-body">
+                <div class="preview-copy">
+                  <strong>SMART FARMING</strong>
+                  <em>AI AGRICULTURE</em>
+                  <small>AI-driven crop, disease and agricultural decision support system</small>
+                </div>
+              </div>
+            </div>
+            <div class="project-meta">
+              <span class="project-index">02</span>
+              <div class="project-title-group">
+                <h3>SMART FARMING AI</h3>
+                <p>AI &amp; MACHINE LEARNING PROJECT</p>
+              </div>
+              <span class="project-arrow">→</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview preview-editorial">
+              <img
+                class="preview-bg-img"
+                src="assets/personal-portfolio.jpg"
+                alt="Minimalist dark desktop monitor displaying a dark crimson and white portfolio interface"
+                loading="lazy"
+              />
+              <div class="preview-topbar">
+                <span>WEB &bull; DEVELOPMENT &bull; PERSONAL</span>
+              </div>
+              <div class="preview-body">
+                <div class="preview-copy">
+                  <strong>ADRIN D ALMEDA</strong>
+                  <em>PERSONAL PORTFOLIO</em>
+                  <small>Personal portfolio showcasing my skills, projects and technical journey</small>
+                </div>
+              </div>
+            </div>
+            <div class="project-meta">
+              <span class="project-index">03</span>
+              <div class="project-title-group">
+                <h3>PERSONAL PORTFOLIO</h3>
+                <p>WEB DEVELOPMENT PROJECT</p>
+              </div>
+              <span class="project-arrow">→</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 3: Education & Skills / Work Process / Quote -->
+      <section class="credentials section-shell" id="about">
+        <div class="credentials-grid">
+          <div class="panel edu-skills-panel">
+            <h2>EDUCATION &amp; SKILLS</h2>
+
+            <div class="sub-block">
+              <h3 class="sub-heading">EDUCATION</h3>
+              <div class="edu-item">
+                <div class="edu-row">
+                  <span class="edu-degree">Bachelor of Computer Applications (BCA)</span>
+                  <span class="edu-year">2026</span>
+                </div>
+                <p class="edu-school">St. Joseph's First Grade College, Mysore</p>
+              </div>
+              <div class="edu-item">
+                <div class="edu-row">
+                  <span class="edu-degree">Master of Computer Applications (MCA)</span>
+                  <span class="edu-year">Expected 2028</span>
+                </div>
+                <p class="edu-school">Jain University — Cybersecurity &amp; AI</p>
+              </div>
+            </div>
+
+            <div class="sub-block">
+              <h3 class="sub-heading">SKILLS</h3>
+              <ul class="skills-list">
+                <li>CYBERSECURITY</li>
+                <li>PYTHON</li>
+                <li>SQL &amp; DATABASES</li>
+                <li>ARTIFICIAL INTELLIGENCE</li>
+                <li>MACHINE LEARNING</li>
+                <li>DEEP LEARNING</li>
+                <li>HTML / CSS / JAVASCRIPT</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel process-panel">
+            <h2>WORK PROCESS</h2>
+            <ol class="process-list">
+              <li class="process-step">
+                <span class="step-num">01</span>
+                <span class="step-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="6" />
+                    <path d="M16 16l4 4" />
+                  </svg>
+                </span>
+                <div class="step-copy">
+                  <h3>EXPLORE</h3>
+                  <p>Understanding the problem, requirements, and objectives.</p>
+                </div>
+              </li>
+              <li class="process-step">
+                <span class="step-num">02</span>
+                <span class="step-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 19h16M7 16V11M12 16V7M17 16v-4" />
+                  </svg>
+                </span>
+                <div class="step-copy">
+                  <h3>ANALYZE</h3>
+                  <p>Researching data, technologies, and possible solutions.</p>
+                </div>
+              </li>
+              <li class="process-step">
+                <span class="step-num">03</span>
+                <span class="step-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12" />
+                  </svg>
+                </span>
+                <div class="step-copy">
+                  <h3>BUILD</h3>
+                  <p>Developing practical solutions using programming and AI technologies.</p>
+                </div>
+              </li>
+              <li class="process-step">
+                <span class="step-num">04</span>
+                <span class="step-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8" />
+                    <path d="M9 12.2l2 2 4-4.2" />
+                  </svg>
+                </span>
+                <div class="step-copy">
+                  <h3>TEST</h3>
+                  <p>Testing, debugging, evaluating, and improving the solution.</p>
+                </div>
+              </li>
+              <li class="process-step">
+                <span class="step-num">05</span>
+                <span class="step-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 16l5.5-5.5 4 4L20 8M15 8h5v5" />
+                  </svg>
+                </span>
+                <div class="step-copy">
+                  <h3>IMPROVE</h3>
+                  <p>Refining the project through experimentation, learning, and iteration.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <aside class="panel quote-panel">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote>
+              Technology is not just about building solutions, but understanding the problems behind
+              them.
+            </blockquote>
+            <p class="quote-signature">Adrin D Almeda</p>
+            <div class="quote-footer">
+              <p class="quote-mantra">BUILDING.<br />LEARNING.<br />IMPROVING.</p>
+              <p class="quote-support">
+                Focused on cybersecurity, artificial intelligence, and practical technology solutions.
+              </p>
+              <svg class="sparkle-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+              </svg>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Section 4: Skills & Technologies -->
+      <section class="tech-skills section-shell" id="skills">
+        <div class="eyebrow-pill eyebrow-pill-red">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.4 7.5 16.8l.9-5L4.8 8.3l5-.7L12 3Z" />
+          </svg>
+          <span>MY EXPERTISE</span>
+        </div>
+
+        <div class="section-header section-header-clean">
+          <h2 class="section-title-mixed">Skills &amp; Technologies</h2>
+          <a href="#about" class="view-all-accent">
+            <span>View All Skills</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="tech-grid">
+          <article class="tech-card">
+            <div class="tech-icon tech-icon-cyber" aria-hidden="true">
+              <svg viewBox="0 0 36 36">
+                <path d="M18 4l10 4.2v8.2c0 6.8-4.2 12.2-10 14.6C12.2 28.6 8 23.2 8 16.4V8.2L18 4Z" />
+                <rect x="14.5" y="15.5" width="7" height="5.5" rx="1.2" />
+                <path d="M15.8 15.5v-1.8a2.2 2.2 0 0 1 4.4 0v1.8" />
+                <circle cx="9.5" cy="9.5" r="1" fill="currentColor" stroke="none" />
+                <circle cx="26.5" cy="9.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+            <h3>Cybersecurity</h3>
+            <div class="tech-level-row">
+              <span>Developing</span>
+              <strong>Core Area</strong>
+            </div>
+            <p class="tech-topics">
+              Security Fundamentals &bull; Network Security &bull; Cybersecurity Concepts
+            </p>
+          </article>
+
+          <article class="tech-card">
+            <div class="tech-icon tech-icon-cyber" aria-hidden="true">
+              <svg viewBox="0 0 36 36">
+                <path d="M18 6h-4.5a3.5 3.5 0 0 0-3.5 3.5V13h8v1.8H8.5A3.5 3.5 0 0 0 5 18.3v2.4a3.5 3.5 0 0 0 3.5 3.5H11" />
+                <path d="M18 30h4.5a3.5 3.5 0 0 0 3.5-3.5V23h-8v-1.8h9.5a3.5 3.5 0 0 0 3.5-3.5v-2.4a3.5 3.5 0 0 0-3.5-3.5H25" />
+                <circle cx="14" cy="9.5" r="1.2" fill="currentColor" stroke="none" />
+                <circle cx="22" cy="26.5" r="1.2" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+            <h3>Python</h3>
+            <div class="tech-level-row">
+              <span>Working Knowledge</span>
+              <strong>Programming</strong>
+            </div>
+            <p class="tech-topics">
+              Python Programming &bull; OOP &bull; File Handling &bull; Exception Handling
+            </p>
+          </article>
+
+          <article class="tech-card">
+            <div class="tech-icon tech-icon-cyber" aria-hidden="true">
+              <svg viewBox="0 0 36 36">
+                <ellipse cx="18" cy="9.5" rx="9" ry="3.5" />
+                <path d="M9 9.5v7c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5v-7" />
+                <path d="M9 16.5v7c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5v-7" />
+                <circle cx="6.5" cy="16.5" r="1.1" fill="currentColor" stroke="none" />
+                <circle cx="29.5" cy="23.5" r="1.1" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+            <h3>SQL &amp; Databases</h3>
+            <div class="tech-level-row">
+              <span>Working Knowledge</span>
+              <strong>Data</strong>
+            </div>
+            <p class="tech-topics">SQL &bull; Database Fundamentals &bull; SQLite</p>
+          </article>
+
+          <article class="tech-card">
+            <div class="tech-icon tech-icon-cyber" aria-hidden="true">
+              <svg viewBox="0 0 36 36">
+                <polygon points="18,5 28.5,11 28.5,25 18,31 7.5,25 7.5,11" />
+                <circle cx="18" cy="18" r="2.3" fill="currentColor" stroke="none" />
+                <path d="M18 5v10.5M28.5 11l-8.4 5.5M28.5 25l-8.4-5.5M18 31V20.5M7.5 25l8.4-5.5M7.5 11l8.4 5.5" />
+              </svg>
+            </div>
+            <h3>AI &amp; Machine Learning</h3>
+            <div class="tech-level-row">
+              <span>Developing</span>
+              <strong>AI</strong>
+            </div>
+            <p class="tech-topics">
+              Artificial Intelligence &bull; Machine Learning &bull; NumPy &bull; Pandas &bull; scikit-learn
+            </p>
+          </article>
+
+          <article class="tech-card">
+            <div class="tech-icon tech-icon-cyber" aria-hidden="true">
+              <svg viewBox="0 0 36 36">
+                <path d="M5 10V6h4M27 6h4v4M31 26v4h-4M9 30H5v-4" />
+                <circle cx="11" cy="13" r="1.6" fill="currentColor" stroke="none" />
+                <circle cx="11" cy="23" r="1.6" fill="currentColor" stroke="none" />
+                <circle cx="18" cy="18" r="1.8" fill="currentColor" stroke="none" />
+                <circle cx="25" cy="13" r="1.6" fill="currentColor" stroke="none" />
+                <circle cx="25" cy="23" r="1.6" fill="currentColor" stroke="none" />
+                <path d="M11 13l7 5-7 5M18 18l7-5M18 18l7 5" />
+              </svg>
+            </div>
+            <h3>Deep Learning</h3>
+            <div class="tech-level-row">
+              <span>Project Experience</span>
+              <strong>Deep Learning</strong>
+            </div>
+            <p class="tech-topics">TensorFlow &bull; Keras &bull; CNN &bull; Computer Vision</p>
+          </article>
+
+          <article class="tech-card">
+            <div class="tech-icon tech-icon-cyber" aria-hidden="true">
+              <svg viewBox="0 0 36 36">
+                <rect x="5" y="7" width="26" height="22" rx="3" />
+                <path d="M5 13h26M14.5 18l-3 3 3 3M21.5 18l3 3-3 3M19 17l-2 8" />
+              </svg>
+            </div>
+            <h3>Web Technologies</h3>
+            <div class="tech-level-row">
+              <span>Working Knowledge</span>
+              <strong>Development</strong>
+            </div>
+            <p class="tech-topics">HTML &bull; CSS &bull; JavaScript &bull; Flask</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 5: Experience & Credentials -->
+      <section class="experience section-shell" id="experience">
+        <div class="eyebrow-pill eyebrow-pill-red">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.3 7.2 17.9l.9-5.4L4.2 8.7l5.4-.8L12 3Z" />
+          </svg>
+          <span>CAREER HIGHLIGHTS</span>
+        </div>
+
+        <div class="exp-header">
+          <h2 class="section-title-mixed">Experience &amp; Credentials</h2>
+          <p class="exp-subtitle">
+            Building practical experience through internships, industry simulations, and published
+            research.
+          </p>
+        </div>
+
+        <div class="exp-grid">
+          <!-- Card 01: Internship -->
+          <article class="exp-card exp-card-intern">
+            <div class="exp-visual exp-visual-intern" aria-hidden="true">
+              <svg viewBox="0 0 320 150" class="exp-svg">
+                <line class="exp-flow" x1="48" y1="42" x2="128" y2="56" />
+                <line class="exp-flow" x1="48" y1="75" x2="128" y2="56" />
+                <line class="exp-flow" x1="48" y1="108" x2="128" y2="94" />
+                <line class="exp-flow" x1="48" y1="75" x2="128" y2="94" />
+                <line class="exp-flow" x1="128" y1="56" x2="208" y2="45" />
+                <line class="exp-flow" x1="128" y1="56" x2="208" y2="75" />
+                <line class="exp-flow" x1="128" y1="94" x2="208" y2="75" />
+                <line class="exp-flow" x1="128" y1="94" x2="208" y2="105" />
+                <line class="exp-flow" x1="208" y1="45" x2="272" y2="75" />
+                <line class="exp-flow" x1="208" y1="75" x2="272" y2="75" />
+                <line class="exp-flow" x1="208" y1="105" x2="272" y2="75" />
+
+                <circle class="exp-node" cx="48" cy="42" r="5" />
+                <circle class="exp-node" cx="48" cy="75" r="5" />
+                <circle class="exp-node" cx="48" cy="108" r="5" />
+                <circle class="exp-node exp-node-accent" cx="128" cy="56" r="6" />
+                <circle class="exp-node exp-node-accent" cx="128" cy="94" r="6" />
+                <circle class="exp-node" cx="208" cy="45" r="5" />
+                <circle class="exp-node exp-node-accent" cx="208" cy="75" r="6" />
+                <circle class="exp-node" cx="208" cy="105" r="5" />
+                <circle class="exp-node exp-node-core" cx="272" cy="75" r="8" />
+
+                <rect x="20" y="16" width="280" height="118" rx="8" class="exp-frame-box" />
+                <path d="M32 126h36M78 126h24M244 26h42" class="exp-micro-line" />
+              </svg>
+            </div>
+
+            <div class="exp-body">
+              <span class="exp-label">01 — INTERNSHIP</span>
+              <h3>AI &amp; Machine Learning Intern</h3>
+
+              <div class="exp-meta-row">
+                <span class="exp-org">LetsPro Academy</span>
+                <span class="exp-pill">Nov 2025 – Dec 2025</span>
+                <span class="exp-pill exp-pill-accent">90 Hours</span>
+              </div>
+
+              <p class="exp-desc">
+                Assisted in designing and implementing AI and machine learning models through data
+                collection, analysis, and preparation. Worked on testing hypotheses, refining
+                algorithms, and interpreting model results using existing datasets.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 02: Certifications -->
+          <article class="exp-card exp-card-certs">
+            <div class="exp-visual exp-visual-certs" aria-hidden="true">
+              <svg viewBox="0 0 320 150" class="exp-svg">
+                <rect x="34" y="24" width="150" height="102" rx="6" class="exp-frame-box" />
+                <path d="M50 44h74M50 60h98M50 74h62" class="exp-micro-line" />
+                <rect x="50" y="92" width="44" height="16" rx="3" class="exp-frame-box" />
+                <rect x="102" y="92" width="44" height="16" rx="3" class="exp-frame-box" />
+
+                <g class="exp-shield-group">
+                  <path
+                    class="exp-shield-path"
+                    d="M236 28l42 16v32c0 24-16 42-42 50-26-8-42-26-42-50V44l42-16Z"
+                  />
+                  <path class="exp-check-path" d="M220 76l11 11 22-24" />
+                </g>
+                <line class="exp-scan-line" x1="194" y1="75" x2="278" y2="75" />
+              </svg>
+            </div>
+
+            <div class="exp-body">
+              <span class="exp-label">02 — CERTIFICATIONS</span>
+              <h3>Cybersecurity Simulations</h3>
+
+              <ul class="sim-list">
+                <li class="sim-item">
+                  <div class="sim-info">
+                    <strong>Deloitte</strong>
+                    <span>Cyber Job Simulation</span>
+                  </div>
+                  <span class="sim-year">2026</span>
+                </li>
+                <li class="sim-item">
+                  <div class="sim-info">
+                    <strong>Tata</strong>
+                    <span>Cybersecurity Analyst Job Simulation</span>
+                  </div>
+                  <span class="sim-year">2026</span>
+                </li>
+                <li class="sim-item">
+                  <div class="sim-info">
+                    <strong>Mastercard</strong>
+                    <span>Cybersecurity Job Simulation</span>
+                  </div>
+                  <span class="sim-year">2026</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Card 03: Publication -->
+          <article class="exp-card exp-card-pub">
+            <div class="exp-visual exp-visual-pub">
+              <div class="pub-doc-layer" aria-hidden="true">
+                <svg viewBox="0 0 140 140" class="exp-svg">
+                  <rect x="14" y="14" width="96" height="112" rx="6" class="exp-frame-box" />
+                  <path d="M28 34h48M28 48h66M28 62h54M28 84h64M28 98h42" class="exp-micro-line" />
+                  <circle cx="42" cy="112" r="3" class="exp-node exp-node-accent" />
+                  <line x1="45" y1="112" x2="88" y2="112" class="exp-flow" />
+                </svg>
+              </div>
+
+              <div class="pub-butterfly-stage">
+                <img
+                  src="assets/featured-papillect.jpg"
+                  alt="PAPILLECT AI butterfly detection and classification research visual"
+                  loading="lazy"
+                />
+                <span class="pub-reticle" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="exp-body">
+              <span class="exp-label">03 — PUBLICATION</span>
+              <h3>PAPILLECT</h3>
+              <p class="pub-title">
+                AI and Deep Learning-Driven Butterfly Detection and Classification
+              </p>
+              <p class="pub-journal">
+                International Journal of Versatile Research and Analysis (IJVRA)
+              </p>
+
+              <div class="pub-footer">
+                <span>Volume 4, Issue 5 &bull; May 2026</span>
+                <strong>Adrin D Almeda</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 6: Personal Career Contact -->
+      <section class="connect-section section-shell" id="contact">
+        <span id="inquiry" class="anchor-offset" aria-hidden="true"></span>
+        <div class="connect-layout">
+          <div class="connect-left">
+            <div class="status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>OPEN TO OPPORTUNITIES</span>
+            </div>
+
+            <h2 class="connect-heading">READY TO<br />CONNECT?</h2>
+            <p class="connect-subtitle">
+              Open to opportunities, collaborations, internships, and interesting technology
+              projects.
+            </p>
+
+            <div class="personal-contact-card">
+              <div class="personal-contact-head">
+                <span class="exp-label">LET'S CONNECT</span>
+                <h3>Adrin D Almeda</h3>
+                <p class="personal-profile">MCA &mdash; Cybersecurity &amp; Artificial Intelligence</p>
+              </div>
+
+              <ul class="personal-contact-list">
+                <li>
+                  <a href="mailto:adrindalmeda14@gmail.com" class="personal-contact-row">
+                    <span class="contact-icon">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                        <path d="M3 7l9 6 9-6" />
+                      </svg>
+                    </span>
+                    <span class="personal-contact-meta">
+                      <small>EMAIL</small>
+                      <strong>adrindalmeda14@gmail.com</strong>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="tel:+919900206340" class="personal-contact-row">
+                    <span class="contact-icon">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6.5 4h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4Z" />
+                      </svg>
+                    </span>
+                    <span class="personal-contact-meta">
+                      <small>PHONE</small>
+                      <strong>+91 9900206340</strong>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <div class="personal-contact-row">
+                    <span class="contact-icon">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="3" />
+                        <path d="M8 10v7M8 7.5v.01M12 17v-4.2a2.3 2.3 0 0 1 4.6 0V17M12 10v7" />
+                      </svg>
+                    </span>
+                    <span class="personal-contact-meta">
+                      <small>LINKEDIN</small>
+                      <strong>@adrindalmeda</strong>
+                    </span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="connect-form-card">
+            <form class="connect-form" id="contact-form" data-endpoint="/api/contact" data-fallback-endpoint="https://formsubmit.co/ajax/adrindalmeda14@gmail.com" novalidate>
+              <label class="connect-field">
+                <span class="field-label">YOUR NAME*</span>
+                <input type="text" name="name" placeholder="Your name" required />
+              </label>
+
+              <label class="connect-field">
+                <span class="field-label">YOUR EMAIL*</span>
+                <input type="email" name="email" placeholder="you@example.com" required />
+              </label>
+
+              <label class="connect-field">
+                <span class="field-label">SUBJECT</span>
+                <input type="text" name="subject" placeholder="How can we connect?" />
+              </label>
+
+              <label class="connect-field">
+                <span class="field-label">YOUR MESSAGE*</span>
+                <textarea
+                  name="message"
+                  rows="4"
+                  placeholder="Tell me a little about your opportunity or project..."
+                  required
+                ></textarea>
+              </label>
+
+              <div class="connect-actions">
+                <button type="submit" class="connect-submit">
+                  <span class="connect-submit-label">SEND MESSAGE</span>
+                  <span class="connect-submit-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+
+              <div class="connect-status" id="contact-status" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 8: My Journey Timeline -->
+      <section class="journey section-shell" id="journey">
+        <div class="eyebrow-pill eyebrow-pill-red">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" />
+            <path d="M12 8v4l3 2" />
+          </svg>
+          <span>MY JOURNEY</span>
+        </div>
+
+        <div class="journey-header">
+          <div>
+            <h2 class="section-title-mixed">From Learning to Building</h2>
+            <p class="journey-subtitle">
+              A growing journey across artificial intelligence, machine learning, cybersecurity, and
+              practical technology projects.
+            </p>
+          </div>
+          <p class="journey-progression" aria-hidden="true">
+            <span>LEARN</span><em>→</em><span>EXPERIENCE</span><em>→</em><span>PUBLISH</span><em>→</em><span>SPECIALIZE</span>
+          </p>
+        </div>
+
+        <ol class="journey-timeline">
+          <li class="journey-step">
+            <div class="journey-top">
+              <span class="journey-num">01</span>
+              <span class="journey-year">2025</span>
+            </div>
+            <span class="journey-node" aria-hidden="true"></span>
+            <article class="journey-card">
+              <div class="journey-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="6" cy="7" r="2" />
+                  <circle cx="6" cy="17" r="2" />
+                  <circle cx="12" cy="12" r="2.2" />
+                  <circle cx="18" cy="7" r="2" />
+                  <circle cx="18" cy="17" r="2" />
+                  <path d="M7.8 8.2L10.4 10.6M7.8 15.8L10.4 13.4M13.6 10.6L16.2 8.2M13.6 13.4L16.2 15.8" />
+                </svg>
+              </div>
+              <h3>AI &amp; Machine Learning Internship</h3>
+              <p class="journey-org">LetsPro Academy</p>
+              <span class="journey-badge">90 Hours</span>
+              <p class="journey-desc">
+                Worked with AI and machine learning models through data collection, analysis,
+                preparation, hypothesis testing, algorithm refinement, and interpretation of model
+                results.
+              </p>
+            </article>
+          </li>
+
+          <li class="journey-step">
+            <div class="journey-top">
+              <span class="journey-num">02</span>
+              <span class="journey-year">2026</span>
+            </div>
+            <span class="journey-node" aria-hidden="true"></span>
+            <article class="journey-card">
+              <div class="journey-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M2.5 9.5L12 5l9.5 4.5L12 14 2.5 9.5Z" />
+                  <path d="M6.5 11.6v4.6c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.6M20.5 10.2v5.3" />
+                </svg>
+              </div>
+              <h3>BCA Graduate</h3>
+              <p class="journey-org">Bachelor of Computer Applications</p>
+              <p class="journey-submeta">St. Joseph's First Grade College, Mysore</p>
+              <p class="journey-desc">
+                Completed BCA in 2026 and developed a foundation in computer applications and
+                technology.
+              </p>
+            </article>
+          </li>
+
+          <li class="journey-step">
+            <div class="journey-top">
+              <span class="journey-num">03</span>
+              <span class="journey-year">2026</span>
+            </div>
+            <span class="journey-node" aria-hidden="true"></span>
+            <article class="journey-card">
+              <div class="journey-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+                  <path d="M14 3v5h5M9 12h6M9 15.5h6M9 19h4" />
+                </svg>
+              </div>
+              <h3>Published Research</h3>
+              <p class="journey-org">PAPILLECT</p>
+              <p class="journey-submeta">
+                AI and Deep Learning-Driven Butterfly Detection and Classification &bull;
+                International Journal of Versatile Research and Analysis (IJVRA) &bull; Volume 4,
+                Issue 5 &bull; May 2026
+              </p>
+              <p class="journey-desc">
+                Published research based on an AI and deep learning approach for butterfly detection
+                and classification.
+              </p>
+            </article>
+          </li>
+
+          <li class="journey-step">
+            <div class="journey-top">
+              <span class="journey-num">04</span>
+              <span class="journey-year">2026 → 2028</span>
+            </div>
+            <span class="journey-node" aria-hidden="true"></span>
+            <article class="journey-card">
+              <div class="journey-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3.5l7.5 3v5.5c0 4.8-3.2 8.4-7.5 9.8-4.3-1.4-7.5-5-7.5-9.8V6.5l7.5-3Z" />
+                  <circle cx="12" cy="11.5" r="1.7" />
+                  <path d="M12 8.5v1.3M12 13.2v1.3M9 11.5h1.3M13.7 11.5H15" />
+                </svg>
+              </div>
+              <h3>MCA — Cybersecurity &amp; Artificial Intelligence</h3>
+              <p class="journey-org">Jain University, Bangalore</p>
+              <span class="journey-badge">Expected 2028</span>
+              <p class="journey-desc">
+                Currently pursuing an MCA with specialization in Cybersecurity and Artificial
+                Intelligence.
+              </p>
+            </article>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Section 9: Closing Name & Centered Portrait -->
+      <section class="spotlight section-shell" id="spotlight">
+        <div class="spotlight-stage">
+          <div class="spotlight-meta">
+            <span class="spotlight-since">CURRENTLY BUILDING</span>
+            <span class="spotlight-focus">AI &bull; CYBERSECURITY &bull; TECHNOLOGY</span>
+            <p>
+              Building practical technology projects while developing expertise in artificial
+              intelligence, machine learning, cybersecurity, and modern software development.
+            </p>
+          </div>
+
+          <h2 class="spotlight-name" aria-label="Adrin D Almeda">
+            <span class="spotlight-line-one">ADRIN D</span>
+            <span class="spotlight-line-two">ALMEDA</span>
+          </h2>
+
+          <div class="spotlight-center">
+            <span class="spotlight-tag">+ AI &amp; Machine Learning</span>
+            <figure class="spotlight-frame">
+              <img src="frames/ezgif-frame-001.jpg" alt="Adrin D Almeda portrait" loading="lazy" />
+            </figure>
+            <span class="spotlight-tag">+ Cybersecurity</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script src="contact.js?v=20261202f"></script>
+  </body>
+</html>
