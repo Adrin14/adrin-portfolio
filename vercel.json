@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/contact.py": {
+      "maxDuration": 30
+    }
+  },
   "redirects": [
     { "source": "/projects", "destination": "/projects.html", "permanent": true },
     { "source": "/projects/", "destination": "/projects.html", "permanent": true },
